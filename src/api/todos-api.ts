@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 import type { Todo } from '@/types/todo';
 
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = 'https://fast-api-todo-api.onrender.com/api';
 
 export type TodoDraft = {
   title: string;

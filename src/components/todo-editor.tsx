@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, TextInput, View, Platform } from 'react-native';
 // import DateTimePicker from '@react-native-community/datetimepicker';
-import DateTimePicker from 'react-native-ui-datepicker';
+
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { Todo } from '@/types/todo';
+import DueDatePicker from './due-datepicker';
 
 type TodoDraft = {
   title: string;
@@ -28,8 +29,9 @@ export function TodoEditor({ visible, isSaving = false, todo, onClose, onSave }:
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [dueDate, setDueDate] = useState<Date>(new Date());
-  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [showDueDatePicker, setShowDueDatePicker] = useState(false);
   const canSave = title.trim().length > 0 && !isSaving;
+
 
   useEffect(() => {
     if (!visible) {
@@ -90,7 +92,7 @@ export function TodoEditor({ visible, isSaving = false, todo, onClose, onSave }:
             ]}
           />
 
-          <DateTimePicker
+          {/* <DateTimePicker
             mode="single"
             date={dueDate}
             onChange={({ date }) => {
@@ -98,9 +100,48 @@ export function TodoEditor({ visible, isSaving = false, todo, onClose, onSave }:
                 setDueDate(date as Date);
               }
             }}
-          />
+            styles={{
+              ...defaultStyles,
+              day: {
+                ...defaultStyles.day,
+                color: "#fff",
+              },
+              weekday_label: {
+                ...defaultStyles.weekday_label,
+                color: "#fff",
+              },
+              month_label: {
+                ...defaultStyles.month_label,
+                color: "#fff",
+              },
+              year_label: {
+                ...defaultStyles.year_label,
+                color: "#fff",
+              }
+            }}
+          /> */}
           
-  
+            <Pressable
+            onPress={() => setShowDueDatePicker(true)}
+            style={[
+              styles.input,
+              {
+                justifyContent: 'center',
+                backgroundColor: theme.backgroundElement,
+                borderColor: theme.backgroundSelected,
+              },
+            ]}>
+            <ThemedText>
+              Deadline: {dueDate.toLocaleString()}
+            </ThemedText>
+          </Pressable>
+
+          <DueDatePicker
+            visible={showDueDatePicker}
+            value={dueDate}
+            setDate={setDueDate}
+            onClose={() => setShowDueDatePicker(false)}
+          />
 
           <View style={styles.modalActions}>
             <Pressable style={styles.secondaryButton} onPress={onClose}>
